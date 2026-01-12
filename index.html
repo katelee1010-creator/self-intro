@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이선정 Kaylee | AI 스토리 아트 크리에이터</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // 다크모드 활성화
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        glass: "rgba(255, 255, 255, 0.9)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            /* 기본: 라이트 블루 그라데이션 */
+            background: linear-gradient(-45deg, #E0F2FE, #BAE6FD, #7DD3FC, #38BDF8);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            transition: background 0.5s ease;
+        }
+
+        /* 다크모드 배경 */
+        html.dark body {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #172554, #020617);
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans text-gray-800 dark:text-gray-100 flex flex-col items-center justify-start p-4 sm:p-8 transition-colors duration-300">
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle" class="fixed top-4 right-4 z-50 bg-white/80 dark:bg-gray-800/80 p-3 rounded-full shadow-lg backdrop-blur-sm transition-all hover:scale-110 text-gray-800 dark:text-yellow-400 border border-gray-200 dark:border-gray-700">
+        <i class="fa-solid fa-moon text-xl" id="theme-icon"></i>
+    </button>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl w-full mx-auto space-y-8">
+
+        <!-- 1. Top Profile Section (Centered) -->
+        <section class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-10 flex flex-col items-center text-center card-hover transition-colors duration-300 border border-white/20 dark:border-gray-700">
+            <!-- Profile Image Area -->
+            <div class="relative w-48 h-48 mb-6">
+                <!-- User Image: zepeto.jpg -->
+                <div class="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-lg bg-gray-200">
+                    <img src="zepeto.jpg" onerror="this.src='https://api.dicebear.com/9.x/avataaars/svg?seed=Kaylee&backgroundColor=c0aede'" alt="이선정 프로필" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute bottom-3 right-3 bg-green-400 w-6 h-6 rounded-full border-4 border-white dark:border-gray-800" title="활동 중"></div>
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">이선정 <span class="text-purple-600 dark:text-purple-400">Kaylee</span></h1>
+            <p class="text-lg text-gray-500 dark:text-gray-400 font-medium mb-5">AI Story Art Creator & Instructor</p>
+
+            <!-- Tags -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <span class="px-4 py-1.5 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm font-semibold shadow-sm">#GenerativeAI</span>
+                <span class="px-4 py-1.5 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-full text-sm font-semibold shadow-sm">#Storytelling</span>
+                <span class="px-4 py-1.5 bg-pink-100 dark:bg-pink-900/50 text-pink-700 dark:text-pink-300 rounded-full text-sm font-semibold shadow-sm">#Education</span>
+            </div>
+
+            <!-- Contact Buttons (Horizontal Row) -->
+            <div class="flex flex-wrap gap-4 justify-center w-full max-w-lg">
+                <button onclick="copyEmail()" class="flex-1 min-w-[160px] bg-gray-900 hover:bg-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 text-white py-3 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-md group">
+                    <i class="fa-regular fa-envelope group-hover:animate-bounce"></i>
+                    <span>이메일 보내기</span>
+                </button>
+                <div class="flex gap-3">
+                    <a href="#" class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition-colors shadow-md hover:-translate-y-1"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-pink-600 text-white flex items-center justify-center hover:bg-pink-700 transition-colors shadow-md hover:-translate-y-1"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-xl bg-black dark:bg-gray-600 text-white flex items-center justify-center hover:bg-gray-800 dark:hover:bg-gray-500 transition-colors shadow-md hover:-translate-y-1"><i class="fa-brands fa-blogger-b text-lg"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Quote Only Section (No Title) -->
+        <section class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-10 text-center card-hover transition-colors duration-300 border border-white/20 dark:border-gray-700 relative overflow-hidden">
+            <!-- Decorative Icon Background -->
+            <i class="fa-solid fa-quote-right absolute -bottom-4 -right-4 text-9xl text-gray-100 dark:text-gray-700 opacity-20 pointer-events-none"></i>
+            
+            <div class="relative z-10">
+                <i class="fa-solid fa-quote-left text-3xl text-purple-300 dark:text-purple-600 mb-6 inline-block"></i>
+                <p class="text-2xl md:text-3xl font-semibold text-gray-800 dark:text-white leading-relaxed font-sans">
+                    "AI로 전통과 일상, 사람들의 이야기를<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400">글, 그림, 영상</span>으로 기록합니다."
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. About Me Card -->
+        <section class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 card-hover transition-colors duration-300 border border-white/20 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-4 border-b border-gray-100 dark:border-gray-700 pb-2">
+                <i class="fa-regular fa-user text-purple-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">About Me</h2>
+            </div>
+            <div class="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                <p>
+                    안녕하세요. 영어영문학을 전공하고 웹·디지털 실무와 글로벌 럭셔리 기업에서의 경험을 쌓았습니다. 
+                    다양한 문화와 기술의 접점에서 일해온 경험을 바탕으로, 현재는 <strong class="text-gray-800 dark:text-gray-100">코딩·생성형 AI 교육 전문 강사</strong>로 활동하고 있습니다.
+                </p>
+                <p>
+                    단순한 기술 전달을 넘어, AI를 도구로 사용하여 잊혀져 가는 전통의 가치와 평범한 일상의 소중함을 
+                    디지털 아트로 재탄생시키는 작업을 하고 있습니다. 기술과 인문학적 상상력을 연결하는 크리에이터입니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Career & Skills Card -->
+        <section class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 card-hover transition-colors duration-300 border border-white/20 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-6 border-b border-gray-100 dark:border-gray-700 pb-2">
+                <i class="fa-solid fa-briefcase text-blue-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">Experience & Skills</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <!-- Experience -->
+                <div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span> 경력 요약
+                    </h3>
+                    <ul class="space-y-6 border-l-2 border-blue-100 dark:border-blue-900 pl-5 ml-1">
+                        <li class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-4 h-4 bg-blue-500 rounded-full border-4 border-white dark:border-gray-800 shadow-sm"></span>
+                            <span class="text-xs text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider">Current</span>
+                            <p class="font-bold text-gray-800 dark:text-white text-lg mt-1">프리랜서 강사 & 크리에이터</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">코딩 및 생성형 AI 교육 출강</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[25px] top-1.5 w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded-full border-4 border-white dark:border-gray-800 shadow-sm"></span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">Previous</span>
+                            <p class="font-bold text-gray-800 dark:text-white text-lg mt-1">글로벌 럭셔리 기업</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">웹/디지털 실무 담당</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skills -->
+                <div>
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-purple-500"></span> 전문 분야
+                    </h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2 text-gray-600 dark:text-gray-300">
+                                <span>Generative AI (Midjourney/GPT)</span>
+                                <span class="font-bold text-purple-600 dark:text-purple-400">Expert</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-full rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2 text-gray-600 dark:text-gray-300">
+                                <span>Content Creation</span>
+                                <span class="font-bold text-purple-600 dark:text-purple-400">Advanced</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2 text-gray-600 dark:text-gray-300">
+                                <span>Coding Education</span>
+                                <span class="font-bold text-purple-600 dark:text-purple-400">Advanced</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Featured Projects (Grid) -->
+        <section class="bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-8 card-hover transition-colors duration-300 border border-white/20 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-6 border-b border-gray-100 dark:border-gray-700 pb-2">
+                <i class="fa-solid fa-palette text-pink-500 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">Featured Projects</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer shadow-md hover:shadow-xl transition-shadow">
+                     <!-- Fallback for image -->
+                    <div class="w-full h-48 bg-gradient-to-br from-violet-200 to-pink-200 dark:from-violet-900 dark:to-pink-900 flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                        <i class="fa-solid fa-paintbrush text-5xl text-white opacity-60"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 text-center backdrop-blur-sm">
+                        <h3 class="text-white font-bold text-xl mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">전통 문양 AI 프로젝트</h3>
+                        <p class="text-gray-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">한국의 전통 문양을 AI로 재해석한 아트워크</p>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden rounded-2xl cursor-pointer shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-full h-48 bg-gradient-to-br from-blue-200 to-cyan-200 dark:from-blue-900 dark:to-cyan-900 flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                        <i class="fa-solid fa-book-open text-5xl text-white opacity-60"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 flex flex-col justify-center items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 text-center backdrop-blur-sm">
+                        <h3 class="text-white font-bold text-xl mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">AI 동화책 출판</h3>
+                        <p class="text-gray-200 text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">생성형 AI를 활용한 삽화 및 스토리 작업</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-800 dark:bg-white text-white dark:text-gray-900 px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 font-medium flex items-center gap-3">
+        <i class="fa-solid fa-check-circle text-green-500"></i>
+        <span>이메일 주소가 복사되었습니다!</span>
+    </div>
+
+    <script>
+        // --- Dark Mode Logic ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        // 1. Check Local Storage or System Preference on Load
+        function initializeTheme() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                updateIcon(true);
+            } else {
+                html.classList.remove('dark');
+                updateIcon(false);
+            }
+        }
+
+        // 2. Toggle Function
+        function toggleTheme() {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.theme = 'light';
+                updateIcon(false);
+            } else {
+                html.classList.add('dark');
+                localStorage.theme = 'dark';
+                updateIcon(true);
+            }
+        }
+
+        // 3. Update Icon (Moon <-> Sun)
+        function updateIcon(isDark) {
+            if (isDark) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+
+        // Event Listener & Init
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        initializeTheme();
+
+
+        // --- Email Copy Logic ---
+        function copyEmail() {
+            const email = "kaylee.ai.creator@example.com";
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                 navigator.clipboard.writeText(email).then(showToast);
+            } else {
+                let textArea = document.createElement("textarea");
+                textArea.value = email;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    console.error('Unable to copy', err);
+                    alert("이메일 주소: " + email);
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
